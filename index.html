@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <title>ToMO System Pro</title>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+  </noscript>
   
-  <link class="sw-version" rel="apple-touch-icon" href="icon.png?v=1.00">
-  <link class="sw-version" rel="icon" type="image/png" href="icon.png?v=1.00">
+  <link class="sw-version" rel="apple-touch-icon" href="icon.png?v=1.02">
+  <link class="sw-version" rel="icon" type="image/png" href="icon.png?v=1.02">
   
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -32,6 +35,8 @@
       --tool: #ff9ff3;
       --warn: #ffaa00;
       --hist-bg: #1c2536;
+      --apply-bg: var(--ok);
+      --apply-fg: #000000;
     }
 
     [data-theme="white"] {
@@ -52,6 +57,30 @@
       --tool: #9333ea;
       --warn: #d97706;
       --hist-bg: #ffffff;
+      --apply-bg: #047857;
+      --apply-fg: #ffffff;
+    }
+
+    [data-theme="warm"] {
+      --primary: #1d4ed8;
+      --bg: #f6f1e7;
+      --card: #fffdf8;
+      --sub-bg: #f3ece0;
+      --btn-bg: #e7decb;
+      --tab-bg: #e9e1d0;
+      --tab-active-bg: #fffdf8;
+      --border: #d6cbb5;
+      --input-border: #a89b82;
+      --text: #57534e;
+      --val-text: #1c1917;
+      --accent: #b91c1c;
+      --ok: #15803d;
+      --clock: #9a3412;
+      --tool: #7e22ce;
+      --warn: #b45309;
+      --hist-bg: #fffdf8;
+      --apply-bg: #166534;
+      --apply-fg: #ffffff;
     }
 
     [data-theme="forest"] {
@@ -72,6 +101,8 @@
       --tool: #ff80ab;
       --warn: #ffb74d;
       --hist-bg: #09363c;
+      --apply-bg: var(--ok);
+      --apply-fg: #000000;
     }
     
     * { 
@@ -90,8 +121,9 @@
     /* テーマ切替コンボボックス */
     .theme-select { background: var(--tab-bg); color: var(--primary); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 13px; font-weight: bold; cursor: pointer; outline: none; }
 
-    .clock-row { display: flex; align-items: center; justify-content: space-between; background: var(--card); padding: 5px 10px; border-radius: 8px; border: 1px solid var(--clock); margin-bottom: 8px; }
-    .tel-btn { background: var(--accent); color: #fff; text-decoration: none; padding: 4px 12px; border-radius: 8px; font-size: 14px; font-weight: bold; }
+    .clock-row { display: flex; align-items: center; justify-content: space-between; background: var(--card); padding: 5px 10px; border-radius: 8px; border: 1px solid var(--clock); margin-bottom: 8px; gap: 8px; }
+    .tel-btn { background: var(--btn-bg); color: var(--val-text); border: 1px solid var(--input-border); padding: 4px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .tel-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     
     .tabs-wrapper { display: flex; gap: 6px; margin-bottom: 8px; height: 58px; }
     .tabs-main-left { display: flex; flex: 1.8; gap: 6px; }
@@ -146,7 +178,7 @@
     .hist-data-line { display: flex; justify-content: space-between; font-size: 16px; margin-bottom: 4px; padding: 4px 6px; border-radius: 6px; align-items: center; gap:4px; overflow: hidden; color: var(--val-text); }
     .edit-val { color: var(--val-text); text-decoration: underline; text-align: left; flex: 1; min-height: 1.2em; border:none; background:transparent; font-size:16px; outline:none; min-width: 0; }
     .label-hist { min-width: 70px; color: var(--text); font-size: 15px; flex: none; font-weight: bold; }
-    .apply-btn { background: var(--ok); color: #000; border: none; padding: 4px 12px; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .apply-btn { background: var(--apply-bg); color: var(--apply-fg); border: none; padding: 4px 12px; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
 
     .tool-gengo-tabs-container { display: flex; width: 100%; gap: 6px; margin-bottom: 12px; }
     .tool-gengo-btn { flex: 1; padding: 10px 0; font-size: 16px !important; border-radius: 8px; border: 1px solid var(--border); background: var(--tab-bg); color: var(--text); cursor: pointer; font-weight: bold; text-align: center; }
@@ -182,15 +214,16 @@
   <div class="header-bar">
     <div class="title">ToMO System Pro</div>
     <select id="theme-selector" class="theme-select" onchange="setTheme(this.value)">
-      <option value="cyber">ネオン風</option>
       <option value="white">ホワイト</option>
+      <option value="warm">ウォーム</option>
+      <option value="cyber">ネオン風</option>
       <option value="forest">フォレスト</option>
     </select>
   </div>
   
   <div class="clock-row">
     <div id="live-info" style="color:var(--clock); font-size:15px; font-weight:bold;">オフライン対応起動中...</div>
-    <a href="tel:117" class="tel-btn" onclick="vibe()">117接続</a>
+    <button id="sync-btn" type="button" class="tel-btn" onclick="showTimeSource()">時刻情報</button>
   </div>
   
   <div class="tabs-wrapper">
@@ -343,8 +376,8 @@
     </div>
 
     <div id="view-chart" hidden>
-      <div style="color: var(--clock); font-weight: bold; font-size: 15px; margin-bottom: 6px;">
-        【年齢早見表（2026年現在基準）】
+      <div id="age-chart-title" style="color: var(--clock); font-weight: bold; font-size: 15px; margin-bottom: 6px;">
+        【年齢早見表】
       </div>
       
       <div class="age-jump-row">
